@@ -1,4 +1,262 @@
-i {
-    font-size : 50px;
-    color : color-mix(in srgb, #0a0f14, transparent 40%);
+/* 
+   RESET
+*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* 
+   BODY
+*/
+body {
+  font-family: "Raleway", sans-serif;
+  background-color: #f5f7fa;
+  color: #222;
+}
+
+/* 
+   SIDEBAR
+*/
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 300px;
+  height: 100vh;
+  background-color: #040b14;
+  color: white;
+  padding: 0 15px;
+  overflow-y: auto;
+  z-index: 1000;
+}
+
+/* Profile */
+.profile {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.profile img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid #2c2f3f;
+  margin-bottom: 15px;
+  margin: 15px,67 px;
+}
+.profile{
+    margin: 254px, 150 px;
+}
+
+.profile h2 {
+  font-size: 24px;
+  line-height: 1.2;
+  box-sizing: border-box;
+}
+
+/* Navigation */
+.nav-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20 px;
+}
+
+.nav-menu ul li {
+  margin: 18px 0;
+}
+
+.nav-menu ul li a {
+  color: #a8a9b4;
+  text-decoration: none;
+  font-size: 18px;
+  display: flex;
+  transition: 0.3s;
+  align-items: center;
+  gap: 12px;
+  padding: 15 px,10 px;
+  font-family: "Poppins", sans-serif;
+}
+.nav-menu a {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  cursor: pointer;
+  
+}
+
+.nav-menu a i {
+  color: #6f7180; /* couleur normale de l'icône */
+  transition: 0.3s;
+}
+
+/* AU SURVOL : texte + icône deviennent bleus */
+.nav-menu a:hover i {
+  color: #149ddd;
+}
+.nav-menu a.active i{
+  color: #149ddd;
+}
+
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0 30px;
+}
+
+.social-links a {
+  width: 40px;
+  height: 40px;
+  background: #1f2235;
+  color: #ffffff;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: 0.3s ease;
+  text-align: center;
+  font-size: 16px;
+  margin: 0 2px;
+}
+
+.social-links a:hover {
+  background: #149ddd; /* bleu au survol */
+}
+
+/*
+   MAIN CONTENT
+*/
+.main-content {
+  margin-left: 300px;
+  width: calc(100% - 300px);
+}
+
+/* HOME / HERO*/
+.home {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* IMAGE DU HOME */
+.home-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;   /* montre toute l'image entière */
+  display: block;
+}
+
+/* FILTRE SOMBRE */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* TEXTE SUR LE HOME */
+.home-text {
+  position: absolute;
+  top: 50%;
+  left: 5px;
+  transform: translateY(-50%);
+  color: white;
+  z-index: 2;
+  text-align: left;
+}
+
+.home-text h1 {
+  font-size: 64px;
+  font-weight: 700;
+  margin-bottom: 10px;
+  font-family: "Raleway", sans-serif;
+  color: #ffffff;
+}
+
+.home-text p {
+  font-size: 32px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  color: #ffffff;
+}
+
+/* SECTIONS */
+.section {
+  min-height: 100vh;
+  padding: 70px 60px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.section h2 {
+  font-size: 32px;
+  margin-bottom: 20px;
+  color: #050d18;
+  font-family: "Raleway", sans-serif;
+}
+
+.section p {
+  font-size: 18px;
+  line-height: 1.8;
+}
+/* 
+   RESPONSIVE
+
+*/
+@media (max-width: 992px) {
+  .sidebar {
+    width: 250px;
+  }
+
+  .main-content {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+  }
+
+  .home-text h1 {
+    font-size: 64px;
+    font-family: "Raleway", sans-serif;
+    color: #ffffff;
+  }
+
+  .home-text p {
+    font-size: 26px;
+  }
+}
+
+@media (max-width: 768px) {
+  .sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+  }
+
+  .main-content {
+    margin-left: 0;
+    width: 100%;
+  }
+
+  .home {
+    height: 80vh;
+  }
+
+  .home-text {
+    left: 30px;
+  }
+
+  .home-text h1 {
+    font-size: 38px;
+  }
+
+  .home-text p {
+    font-size: 20px;
+  }
+
+  .section {
+    padding: 50px 25px;
+  }
 }
